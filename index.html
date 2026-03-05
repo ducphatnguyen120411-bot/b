@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Bio Link</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-glow: #00ffcc;
+            --secondary-glow: #7000ff;
+            --text-color: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            height: 100vh;
+            background: #000;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* 1. NỀN VIDEO HOẶC GRADIENT ĐỘNG */
+        #bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.3);
+        }
+
+        /* 2. CHUỘT TÙY CHỈNH (MOUSE FOLLOWER) */
+        #cursor {
+            position: fixed;
+            width: 20px; height: 20px;
+            background: var(--primary-glow);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 20px var(--primary-glow), 0 0 60px var(--primary-glow);
+            z-index: 999;
+            transition: transform 0.1s ease;
+        }
+
+        /* 3. THẺ BIO SIÊU CẤP */
+        .glass-card {
+            position: relative;
+            width: 400px;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transition: 0.5s;
+        }
+
+        .glass-card:hover {
+            border: 1px solid var(--primary-glow);
+            transform: translateY(-10px);
+        }
+
+        /* Viền RGB chạy quanh thẻ */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow), var(--primary-glow));
+            z-index: -1;
+            border-radius: 32px;
+            background-size: 400%;
+            filter: blur(10px);
+            opacity: 0.3;
+            animation: moveGradient 8s linear infinite;
+        }
+
+        /* Avatar */
+        .avatar-box {
+            position: relative;
+            width: 140px; height: 140px;
+            margin: -110px auto 25px;
+        }
+
+        .avatar-box img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            padding: 5px;
+            background: #000;
+        }
+
+        /* Tên nghệ thuật */
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .badges { margin-bottom: 20px; }
+        .badges i {
+            margin: 0 5px; font-size: 16px;
+            color: var(--primary-glow);
+            filter: drop-shadow(0 0 5px var(--primary-glow));
+        }
+
+        /* Links Button */
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .link-item:hover {
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px solid var(--primary-glow);
+            transform: scale(1.05);
+        }
+
+        .link-item i { margin-right: 10px; }
+
+        /* Trình phát nhạc */
+        .player {
+            margin-top: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            filter: drop-shadow(0 0 10px var(--secondary-glow));
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <video id="bg" autoplay muted loop playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-nebula-and-stars-in-deep-space-31713-large.mp4" type="video/mp4">
+    </video>
+
+    <div class="glass-card">
+        <div class="avatar-box">
+            <img src="https://i.pinimg.com/736x/8f/1b/09/8f1b09331206660146059e1967272782.jpg" alt="Avatar">
+        </div>
+
+        <h1>DEKAI</h1>
+        
+        <div class="badges">
+            <i class="fas fa-crown"></i>
+            <i class="fas fa-code"></i>
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <p style="font-size: 13px; opacity: 0.7; margin-bottom: 20px;">"Kẻ mộng mơ trên những dòng code"</p>
+
+        <a href="#" class="link-item"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" class="link-item"><i class="fab fa-discord"></i> Discord Server</a>
+        <a href="#" class="link-item"><i class="fab fa-github"></i> My Projects</a>
+
+        <div class="player">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1yvmi6fS8lA2Ait99rV0is?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Hiệu ứng chuột chạy theo
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hiệu ứng nghiêng thẻ (Tilt Effect)
+        const card = document.querySelector('.glass-card');
+        document.addEventListener('mousemove', e => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body>
+</html>
