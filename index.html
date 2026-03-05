@@ -3,158 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ultimate Bio | DeKai</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <title>Bio 3D - wowie style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --primary: #00ffcc;
-            --secondary: #7000ff;
-            --discord-color: #5865F2;
-            --bg-glass: rgba(255, 255, 255, 0.05);
+            --bg-color: #0d0d0f; /* Màu đen nền */
+            --card-color: #161618; /* Màu đen của thẻ */
+            --primary-color: #33ccff; /* Màu xanh neon điểm xuyết */
+            --glow-color: rgba(255, 255, 255, 0.6);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            height: 100vh; background: #000;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            display: flex; justify-content: center; align-items: center;
-            color: #fff; overflow: hidden; perspective: 1000px;
+            height: 100vh;
+            background: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            /* Phải có perspective để tạo hiệu ứng 3D */
+            perspective: 1000px;
         }
 
-        /* Video nền xịn */
-        #bg-video {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover; z-index: -2; filter: brightness(0.3) blur(1px);
-        }
-
-        /* Chuột phát sáng */
-        #cursor {
-            position: fixed; width: 15px; height: 15px; background: var(--primary);
-            border-radius: 50%; pointer-events: none; z-index: 999;
-            box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary);
-            transition: transform 0.1s ease;
-        }
-
-        /* Thẻ Bio Card */
+        /* Thẻ Bio (Container chính) */
         .card {
-            width: 400px; padding: 45px 30px;
-            background: var(--bg-glass);
-            backdrop-filter: blur(25px);
-            border-radius: 30px;
-            border: 1px solid rgba(255,255,255,0.1);
+            width: 380px;
+            background: var(--card-color);
+            border-radius: 25px;
+            padding: 40px 20px;
             text-align: center;
-            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            
+            /* Thuộc tính quan trọng cho 3D Tilt */
             transform-style: preserve-3d;
-            transition: transform 0.1s ease;
+            transition: transform 0.1s ease-out;
+            position: relative;
         }
 
-        /* Viền RGB chạy quanh Card */
-        .card::after {
-            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--primary));
-            background-size: 400%; z-index: -1; border-radius: 32px;
-            filter: blur(10px); opacity: 0.2; animation: moveRGB 8s linear infinite;
-        }
-
-        /* Avatar */
+        /* Ảnh đại diện với viền phát sáng */
         .avatar-box {
-            position: relative; width: 130px; height: 130px; margin: -100px auto 20px;
-        }
-        .avatar-box img {
-            width: 100%; height: 100%; border-radius: 50%;
-            border: 3px solid #fff; padding: 4px; background: #000;
-            box-shadow: 0 0 25px rgba(0, 255, 204, 0.5);
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: -90px auto 20px auto; /* Đưa avatar lên trên */
+            transform: translateZ(30px); /* Làm nổi avatar lên */
         }
 
-        h1 { font-family: 'Syncopate', sans-serif; font-size: 26px; letter-spacing: 4px; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        
-        /* Badge & Text */
-        .badges { margin-bottom: 20px; display: flex; justify-content: center; gap: 12px; }
-        .badges i { color: var(--primary); font-size: 14px; filter: drop-shadow(0 0 5px var(--primary)); }
-        .bio-text { font-size: 13px; opacity: 0.6; font-weight: 300; margin-bottom: 25px; }
-
-        /* Nút bấm Social */
-        .btn {
-            display: flex; align-items: center; justify-content: center;
-            padding: 12px; margin-bottom: 10px; border-radius: 12px;
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-            color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s;
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 0 15px var(--glow-color);
         }
-        .btn:hover { background: rgba(0, 255, 204, 0.1); border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 255, 204, 0.2); }
-        .btn i { margin-right: 10px; }
 
-        /* Nâng cấp Embed Discord & Spotify */
-        .embed-box {
-            margin-top: 20px; border-radius: 15px; overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1); transition: 0.3s;
+        /* Tên: wowie */
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px white;
+            transform: translateZ(20px);
         }
-        .embed-box:hover { border-color: var(--primary); box-shadow: 0 0 15px rgba(0, 255, 204, 0.2); }
-        
-        .discord-wrapper { border-bottom: 1px solid rgba(255,255,255,0.1); }
 
-        @keyframes moveRGB { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        /* Dòng badge icon */
+        .badges {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            transform: translateZ(15px);
+        }
+
+        .badges i {
+            font-size: 14px;
+            opacity: 0.8;
+            color: #fff;
+        }
+
+        /* Dòng chữ: Website made in Vietnam */
+        .description {
+            font-size: 14px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transform: translateZ(10px);
+        }
+
+        /* Logo Việt Nam */
+        .vn-logo {
+            width: 20px;
+            height: 14px;
+            background: linear-gradient(to bottom, #da251d 50%, #ffff00 50%);
+            border-radius: 2px;
+            position: relative;
+        }
+        .vn-logo::after {
+            content: '★';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffff00;
+            font-size: 10px;
+        }
+
+        /* Khu vực nút Social (bo góc đậm) */
+        .social-links {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            transform: translateZ(5px);
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 26px;
+            text-decoration: none;
+            transition: 0.3s;
+            filter: drop-shadow(0 0 5px white);
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2) translateY(-5px);
+            color: var(--primary-color);
+        }
+
+        /* Chỉ số view góc phải */
+        .stats {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: flex;
+            gap: 8px;
+            opacity: 0.8;
+            transform: translateZ(10px);
+        }
     </style>
 </head>
 <body>
 
-    <div id="cursor"></div>
-
-    <video id="bg-video" autoplay muted loop playsinline>
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-glittering-gold-particles-in-slow-motion-4282-large.mp4" type="video/mp4">
-    </video>
-
-    <div class="card" id="card">
-        <div class="avatar-box">
-            <img src="https://i.pinimg.com/736x/8f/1b/09/8f1b09331206660146059e1967272782.jpg" alt="Avatar">
+    <div class="card" id="tilt-card">
+        <div class="stats">
+            <span><i class="fa-solid fa-eye"></i> 6,239</span>
+            <span># 1</span>
         </div>
 
-        <h1>DEKAI</h1>
+        <div class="avatar-box">
+            <img src="https://i.pinimg.com/736x/8f/1b/09/8f1b09331206660146059e1967272782.jpg" alt="Avatar wowie" class="avatar">
+        </div>
+
+        <h1>wowie</h1>
 
         <div class="badges">
-            <i class="fas fa-check-circle"></i>
-            <i class="fas fa-crown"></i>
-            <i class="fas fa-code"></i>
-            <i class="fas fa-bolt"></i>
+            <i class="fa-solid fa-bug"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-circle-check"></i>
+            <i class="fa-solid fa-code"></i>
+            <i class="fa-solid fa-wrench"></i>
+            <i class="fa-solid fa-headset"></i>
         </div>
 
-        <p class="bio-text">“Họ thật hạnh phúc khi bên nhau.”</p>
+        <div class="description">
+            <div class="vn-logo"></div>
+            <span>Website made in Vietnam.</span>
+        </div>
 
         <div class="social-links">
-            <a href="https://facebook.com/yourlink" class="btn"><i class="fab fa-facebook"></i> Facebook</a>
-            <a href="https://discord.gg/yourlink" class="btn" style="border-left: 4px solid var(--discord-color);"><i class="fab fa-discord"></i> Join My Community</a>
-        </div>
-
-        <div class="embed-box">
-            <div class="discord-wrapper">
-                <iframe src="https://discord.com/widget?id=YOUR_SERVER_ID&theme=dark" width="100%" height="160" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-            </div>
-            <div class="music-wrapper">
-                <iframe style="border-radius:0" src="https://open.spotify.com/embed/track/6UelLqGlmKiHUEHcbjldTq?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            </div>
+            <a href="https://www.roblox.com/vi/users/8490719242/profile" title="Roblox"><i class="fa-brands fa-roblox"></i></a>
+            <a href="https://discord.gg/FGbarcnK" title="Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
         </div>
     </div>
 
     <script>
-        // Mouse Follower
-        const cursor = document.getElementById('cursor');
+        const card = document.getElementById('tilt-card');
+        const height = window.innerHeight;
+        const width = window.innerWidth;
+
         document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // Tính toán góc nghiêng dựa trên vị trí chuột
+            // Chia cho 25 để góc nghiêng không quá gắt
+            const multiplier = 25;
+            const xRotation = -((y - height / 2) / height) * multiplier;
+            const yRotation = ((x - width / 2) / width) * multiplier;
+
+            // Áp dụng hiệu ứng nghiêng
+            card.style.transform = `rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
         });
 
-        // 3D Tilt Effect
-        const card = document.getElementById('card');
-        document.addEventListener('mousemove', (e) => {
-            let xAxis = (window.innerWidth / 2 - e.pageX) / 20;
-            let yAxis = (window.innerHeight / 2 - e.pageY) / 20;
-            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        // Khi chuột rời khỏi màn hình, thẻ tự động phẳng lại
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
         });
-
-        // Click effect
-        document.addEventListener('mousedown', () => cursor.style.transform = 'scale(0.8)');
-        document.addEventListener('mouseup', () => cursor.style.transform = 'scale(1)');
     </script>
 </body>
 </html>
