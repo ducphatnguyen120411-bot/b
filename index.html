@@ -3,220 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bio 3D - wowie style</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-color: #0d0d0f; /* Màu đen nền */
-            --card-color: #161618; /* Màu đen của thẻ */
-            --primary-color: #33ccff; /* Màu xanh neon điểm xuyết */
-            --glow-color: rgba(255, 255, 255, 0.6);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            height: 100vh;
-            background: var(--bg-color);
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            overflow: hidden;
-            /* Phải có perspective để tạo hiệu ứng 3D */
-            perspective: 1000px;
-        }
-
-        /* Thẻ Bio (Container chính) */
-        .card {
-            width: 380px;
-            background: var(--card-color);
-            border-radius: 25px;
-            padding: 40px 20px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            
-            /* Thuộc tính quan trọng cho 3D Tilt */
-            transform-style: preserve-3d;
-            transition: transform 0.1s ease-out;
-            position: relative;
-        }
-
-        /* Ảnh đại diện với viền phát sáng */
-        .avatar-box {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            margin: -90px auto 20px auto; /* Đưa avatar lên trên */
-            transform: translateZ(30px); /* Làm nổi avatar lên */
-        }
-
-        .avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid white;
-            box-shadow: 0 0 15px var(--glow-color);
-        }
-
-        /* Tên: wowie */
-        h1 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-shadow: 0 0 10px white;
-            transform: translateZ(20px);
-        }
-
-        /* Dòng badge icon */
-        .badges {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 8px 15px;
-            border-radius: 20px;
-            display: inline-flex;
-            gap: 12px;
-            margin-bottom: 25px;
-            transform: translateZ(15px);
-        }
-
-        .badges i {
-            font-size: 14px;
-            opacity: 0.8;
-            color: #fff;
-        }
-
-        /* Dòng chữ: Website made in Vietnam */
-        .description {
-            font-size: 14px;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transform: translateZ(10px);
-        }
-
-        /* Logo Việt Nam */
-        .vn-logo {
-            width: 20px;
-            height: 14px;
-            background: linear-gradient(to bottom, #da251d 50%, #ffff00 50%);
-            border-radius: 2px;
-            position: relative;
-        }
-        .vn-logo::after {
-            content: '★';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            color: #ffff00;
-            font-size: 10px;
-        }
-
-        /* Khu vực nút Social (bo góc đậm) */
-        .social-links {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 20px;
-            border-radius: 15px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            transform: translateZ(5px);
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 26px;
-            text-decoration: none;
-            transition: 0.3s;
-            filter: drop-shadow(0 0 5px white);
-        }
-
-        .social-links a:hover {
-            transform: scale(1.2) translateY(-5px);
-            color: var(--primary-color);
-        }
-
-        /* Chỉ số view góc phải */
-        .stats {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 5px 10px;
-            border-radius: 8px;
-            display: flex;
-            gap: 8px;
-            opacity: 0.8;
-            transform: translateZ(10px);
-        }
-    </style>
+    <title>CS2 Pro Training Hub</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <nav>
+        <div class="logo">🎯 CS2 PRO TRAINING</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showTab('dashboard')">Dashboard</a></li>
+            <li><a href="#" onclick="showTab('aim-drill')">1. Aim Drill</a></li>
+            <li><a href="#" onclick="showTab('utility-exam')">2. Utility Exam <span id="lock-util">🔒</span></a></li>
+            <li><a href="#" onclick="showTab('strategy-board')">3. Strategy <span id="lock-strat">🔒</span></a></li>
+        </ul>
+    </nav>
 
-    <div class="card" id="tilt-card">
-        <div class="stats">
-            <span><i class="fa-solid fa-eye"></i> 6,239</span>
-            <span># 1</span>
-        </div>
+    <main>
+        <section id="dashboard" class="tab-content active">
+            <h2>Hồ sơ Đặc vụ</h2>
+            <div class="profile-card">
+                <h3>Rank hiện tại: <span id="user-rank" class="highlight">Silver I</span></h3>
+                <p>Kinh nghiệm (XP): <span id="user-xp">0</span></p>
+                <p>🔥 Chuỗi ngày huấn luyện (Streak): <span id="user-streak">0</span> ngày</p>
+                <div class="daily-mission">
+                    <h4>Nhiệm vụ hôm nay:</h4>
+                    <p id="mission-status">❌ Chưa hoàn thành Aim Drill (>90%)</p>
+                </div>
+            </div>
+            <div class="leaderboard-mock">
+                <h3>Bảng xếp hạng (Local)</h3>
+                <p>1. S1mple - Global Elite (9900 XP)</p>
+                <p>2. Donk - Supreme (8500 XP)</p>
+                <p>3. Bạn - <span id="lb-your-rank">Silver I</span></p>
+            </div>
+        </section>
 
-        <div class="avatar-box">
-            <img src="https://i.pinimg.com/736x/8f/1b/09/8f1b09331206660146059e1967272782.jpg" alt="Avatar wowie" class="avatar">
-        </div>
+        <section id="aim-drill" class="tab-content">
+            <h2>Bài 1: Aim Drill (Bắt buộc vượt qua)</h2>
+            <p>Click vào các mục tiêu xuất hiện ngẫu nhiên. Yêu cầu: 50 mục tiêu, Độ chính xác > 90%.</p>
+            <button id="start-aim-btn" class="btn">Bắt đầu huấn luyện</button>
+            <div id="aim-stats" style="display:none;">
+                Mục tiêu: <span id="aim-count">0</span>/50 | Chính xác: <span id="aim-acc">100</span>%
+            </div>
+            <div id="aim-arena">
+                <div id="target"></div>
+            </div>
+        </section>
 
-        <h1>wowie</h1>
+        <section id="utility-exam" class="tab-content">
+            <h2>Bài 2: Utility Exam</h2>
+            <p id="util-msg">Để ném Smoke che Window từ Top Mid (Mirage), căn tâm vào đâu?</p>
+            <div id="util-arena">
+                <div class="map-placeholder">Góc nhìn Top Mid Mirage</div>
+                <div id="util-target"></div> </div>
+            <p id="util-result"></p>
+        </section>
 
-        <div class="badges">
-            <i class="fa-solid fa-bug"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-circle-check"></i>
-            <i class="fa-solid fa-code"></i>
-            <i class="fa-solid fa-wrench"></i>
-            <i class="fa-solid fa-headset"></i>
-        </div>
+        <section id="strategy-board" class="tab-content">
+            <h2>Bài 3: IGL Strategy Board</h2>
+            <p>Tình huống: Địch ở Jungle. Kéo quả Smoke vào đúng vị trí che tầm nhìn (vùng màu xanh mờ) để vào Site A.</p>
+            <div class="strat-container">
+                <div class="items">
+                    <div id="smoke-icon" class="drag-item" draggable="true">💨 Smoke</div>
+                </div>
+                <div id="strat-map">
+                    Map A Site (Kéo thả vào đây)
+                    <div id="drop-zone" class="drop-zone">Che Jungle</div>
+                </div>
+            </div>
+            <p id="strat-result"></p>
+        </section>
+    </main>
 
-        <div class="description">
-            <div class="vn-logo"></div>
-            <span>Website made in Vietnam.</span>
-        </div>
-
-        <div class="social-links">
-            <a href="https://www.roblox.com/vi/users/8490719242/profile" title="Roblox"><i class="fa-brands fa-roblox"></i></a>
-            <a href="https://discord.gg/FGbarcnK" title="Discord"><i class="fa-brands fa-discord"></i></a>
-            <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
-            <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-        </div>
-    </div>
-
-    <script>
-        const card = document.getElementById('tilt-card');
-        const height = window.innerHeight;
-        const width = window.innerWidth;
-
-        document.addEventListener('mousemove', (e) => {
-            const x = e.clientX;
-            const y = e.clientY;
-
-            // Tính toán góc nghiêng dựa trên vị trí chuột
-            // Chia cho 25 để góc nghiêng không quá gắt
-            const multiplier = 25;
-            const xRotation = -((y - height / 2) / height) * multiplier;
-            const yRotation = ((x - width / 2) / width) * multiplier;
-
-            // Áp dụng hiệu ứng nghiêng
-            card.style.transform = `rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
-        });
-
-        // Khi chuột rời khỏi màn hình, thẻ tự động phẳng lại
-        document.addEventListener('mouseleave', () => {
-            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
